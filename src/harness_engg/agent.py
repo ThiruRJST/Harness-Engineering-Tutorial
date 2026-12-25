@@ -1,7 +1,8 @@
 import asyncio
 import json
 import httpx
-from harness_engg.tools import runTool, tools
+from harness_engg.tools import runTool
+from harness_engg.coding_tools import TOOLS
 
 
 
@@ -25,7 +26,7 @@ async def runAgent(messages: list):
                     "messages": messages,
                     "stream": True,
                     "max_tokens": 16000,
-                    "tools": tools
+                    "tools": TOOLS
                 }
             ) as response:
 
