@@ -2,6 +2,15 @@
 
 A minimal AI **agent harness** built from scratch in Python. It implements an interactive agentic loop that streams responses from a local OpenAI-compatible LLM server, supports tool calling (function calling), and gives the model access to file and shell tools — similar in spirit to a coding agent.
 
+## Special Thanks
+
+1. I would like to convey my special thanks to [Basalt](https://github.com/jesdga95/basalt) library developers which allowed me to run **Qwen4-35B-A3B** model with a generation speed of 600tokens/sec in my single RTX 5080
+
+
+![Benchmark-image](basalt-qwen4-35b-a3b.png)
+
+2. Finally a bigger thanks to [AIE channel](https://www.youtube.com/watch?v=hUCn9ZnXujQ) for teaching me it to develop from scratch. 
+
 ## What it does
 
 - Runs an interactive REPL in your terminal (`you>` prompt)
