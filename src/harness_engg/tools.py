@@ -78,4 +78,6 @@ async def runTool(name: str, arguments: dict):
         return await read_dir(arguments["directory_path"])
     elif (name == "write_file"):
         return await write_file(path=arguments["path"], content=arguments["content"])
+    elif (name == "run_bash"):
+        return await run_bash(command=arguments["command"])
     raise Exception("Unknown Tool")
