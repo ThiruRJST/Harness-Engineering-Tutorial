@@ -2,11 +2,11 @@ import asyncio
 import json
 import httpx
 from harness_engg.tools import runTool
-from harness_engg.coding_tools import TOOLS
+from harness_engg.coding_tools import DEFINITIONS
 
 
 
-MODEL_NAME="gemma4"
+MODEL_NAME="Qwen4-35B-A3B"
 messages = []
 
 
@@ -26,7 +26,7 @@ async def runAgent(messages: list):
                     "messages": messages,
                     "stream": True,
                     "max_tokens": 16000,
-                    "tools": TOOLS
+                    "tools": DEFINITIONS
                 }
             ) as response:
 
@@ -82,7 +82,7 @@ async def runAgent(messages: list):
 
                 messages.append(
                     {
-                        "role": "tool_call",
+                        "role": "tool",
                         "tool_call_id": call["id"],
                         "content": str(result)
                     }

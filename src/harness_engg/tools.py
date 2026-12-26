@@ -2,6 +2,7 @@ import os
 from dataclasses import dataclass
 from typing import Callable
 from pathlib import Path
+import subprocess
 
 
 @dataclass
@@ -33,6 +34,21 @@ async def read_dir(directory_path: str):
 async def write_file(path: str, content: str):
     Path(path).write_text(content)
     return f"Wrote {len(content)} characters to {path}"
+
+
+async def run_bash(command: str):
+    result = subprocess.run(
+        command,
+        shell=True,
+        capture_output=True,
+        text=True
+    )
+
+    return {
+        "stdout": result.stdout,
+        "stderr": result.stderr,
+        "returncode": result.returncode
+    }
 
 
 def tool(name: str, description: str, fields: dict[str, str], run: Callable) -> Tool:

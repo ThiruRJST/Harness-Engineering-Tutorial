@@ -1,4 +1,4 @@
-from harness_engg.tools import tool, read_file, read_dir, write_file
+from harness_engg.tools import tool, read_file, read_dir, write_file, run_bash
 
 
 TOOLS = [
@@ -28,5 +28,20 @@ TOOLS = [
                 "content": "The content that must be written to the file."
             },
             run=write_file
+        ),
+    
+    tool(
+            name="run_bash",
+            description="Function to execute bash commands",
+            fields={
+                "command": "The bash command that needs to be executed."
+            },
+            run=run_bash
         )
 ]
+
+DEFINITIONS = [
+   t.definition
+   for t in TOOLS
+]
+REGISTRY = {t.definition["function"]["name"]: t for t in TOOLS}
